@@ -1,4 +1,3 @@
-/* цвета в одном месте: поменяй тут, и поменяется весь сайт */
 :root {
   --paper: #ffd93b;
   --ink: #1c1a17;
@@ -10,7 +9,7 @@ body {
   color: var(--ink);
   font: 20px/1.5 "Trebuchet MS", Verdana, sans-serif;
   max-width: 600px;
-  margin: 0 auto;      /* auto слева и справа = по центру */
+  margin: 0 auto;      
   padding: 24px;
 }
 
@@ -19,14 +18,13 @@ h1 {
   margin: 40px 0 60px;
 }
 
-/* цифры качаются как руки в меме */
 h1 span {
-  display: inline-block;   /* без этого transform не работает */
+  display: inline-block;   
   animation: swing 0.9s ease-in-out infinite alternate;
 }
 
 h1 .seven {
-  animation-direction: alternate-reverse;   /* семёрка в противофазе */
+  animation-direction: alternate-reverse; 
 }
 
 @keyframes swing {
@@ -41,8 +39,8 @@ h2 {
 }
 
 img {
-  float: right;            /* текст обтекает картинку */
-  width: 30%;              /* на телефоне сама станет меньше */
+  float: right;           
+  width: 30%;           
   margin: 0 0 16px 24px;
   transform: rotate(4deg);
 }
@@ -78,7 +76,6 @@ summary {
   font-weight: bold;
 }
 
-/* если человек отключил анимации в системе */
 @media (prefers-reduced-motion: reduce) {
   h1 span { animation: none; }
 }
