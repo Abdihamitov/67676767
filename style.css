@@ -1,0 +1,84 @@
+/* цвета в одном месте: поменяй тут, и поменяется весь сайт */
+:root {
+  --paper: #ffd93b;
+  --ink: #1c1a17;
+  --board: #1f4d3a;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 20px/1.5 "Trebuchet MS", Verdana, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;      /* auto слева и справа = по центру */
+  padding: 24px;
+}
+
+h1 {
+  font: 900 min(60vw, 380px)/1 Impact, "Arial Black", sans-serif;
+  margin: 40px 0 60px;
+}
+
+/* цифры качаются как руки в меме */
+h1 span {
+  display: inline-block;   /* без этого transform не работает */
+  animation: swing 0.9s ease-in-out infinite alternate;
+}
+
+h1 .seven {
+  animation-direction: alternate-reverse;   /* семёрка в противофазе */
+}
+
+@keyframes swing {
+  from { transform: translateY(-24px); }
+  to   { transform: translateY(24px); }
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 56px 0 8px;
+}
+
+img {
+  float: right;            /* текст обтекает картинку */
+  width: 30%;              /* на телефоне сама станет меньше */
+  margin: 0 0 16px 24px;
+  transform: rotate(4deg);
+}
+
+img:hover {
+  transform: rotate(-4deg);
+}
+
+.board {
+  background: var(--board);
+  color: white;
+  font-family: "Courier New", monospace;
+  padding: 20px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 16px 10px 0;
+  text-align: left;
+}
+
+details {
+  margin: 56px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* если человек отключил анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  h1 span { animation: none; }
+}
